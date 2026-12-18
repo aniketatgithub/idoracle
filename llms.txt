@@ -1,0 +1,48 @@
+# IDORacle
+
+> IDORacle is an open source IDOR testing and BOLA testing tool for broken
+> access control in REST APIs. BOLA (Broken Object Level Authorization) is
+> API1:2023 in the OWASP API Security Top 10. It does automated
+> authorization testing from an OpenAPI spec and works as a CI gate.
+
+IDORacle creates objects as one test user (Alice) with a unique canary
+string in the string fields, then replays the same object access as a
+second user (Bob) and as anonymous. A finding is confirmed only when the
+attacker's response contains Alice's canary. A 200 status code alone is
+never reported. Each confirmed finding ships with a minimal curl repro,
+shrunk with ddmin. Output formats: text, JSON, SARIF. Exit codes: 0 clean,
+1 confirmed cross-user leak, 2 setup error. Python 3.10 or newer,
+standard library only.
+
+Install: `git clone https://github.com/aniketatgithub/idoracle`, then
+`pip install .`, or run `python3 -m idoracle demo` from the clone.
+Demo: `python3 -m idoracle demo` scans the bundled deliberately
+vulnerable app, prints 4 confirmed findings, exits 1.
+Scan: `idoracle scan --base-url URL --openapi URL_OR_FILE
+--alice-token T1 --bob-token T2 [--writes] [--json F] [--sarif F]`.
+
+Measured 2026-12-18 with `python3 bench.py` on the bundled seeded corpus:
+16 cross-user replays, 5 confirmed findings (TP=5, FP=0, FN=0), precision
+5/5 and recall 5/5 on that corpus, 2-request repros shrunk from 4,
+0 findings on the fixed control app in 16 replays. The corpus is small
+and author-written; treat the numbers as a correctness check, not a
+coverage claim for large APIs.
+
+Limits: test only APIs you own or are explicitly permitted to test, with
+disposable accounts. Bearer token auth only. OpenAPI JSON with a paths
+section; create endpoints must return an id, _id, or uuid field; consumer
+operations must take the id as a path parameter. Inline body schemas
+only, $ref is not resolved. Confirmation needs the canary in the
+response, so leaks returning only counts or ids are missed. List, filter,
+pagination, and query-parameter leaks are not tested in 0.1.0. Write
+operations need --writes.
+
+## Docs
+
+- [README](https://github.com/aniketatgithub/idoracle#readme): install,
+  quickstart, CI gate example, architecture, measured results, FAQ
+  (how to test IDOR, BOLA vs IDOR, automated access control testing)
+- [Benchmark](https://github.com/aniketatgithub/idoracle/blob/main/bench.py):
+  seeded corpus, ground truth, precision and recall method
+- [Changelog](https://github.com/aniketatgithub/idoracle/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/aniketatgithub/idoracle/blob/main/CONTRIBUTING.md)

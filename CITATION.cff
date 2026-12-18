@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use IDORacle, please cite it as below."
+title: "IDORacle: IDOR and BOLA testing for your own API"
+abstract: >-
+  IDORacle is an open source IDOR and BOLA testing tool for broken access
+  control (OWASP API Security API1:2023) in REST APIs. It reads an OpenAPI
+  spec, plants a unique canary string in one test user's objects, replays
+  the access as a second user and as anonymous, and confirms a finding
+  only when the attacker's response contains the canary. Confirmed
+  findings ship with a minimal curl repro, JSON and SARIF output, and a
+  CI gate exit code.
+type: software
+authors:
+  - family-names: "Tikariha"
+    given-names: "Aniket Kumar"
+repository-code: "https://github.com/aniketatgithub/idoracle"
+url: "https://github.com/aniketatgithub/idoracle"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-17"
+keywords:
+  - idor
+  - bola
+  - broken-access-control
+  - owasp-api-security
+  - api-security
+  - authorization-testing
+  - openapi
+  - security-testing
+  - ci-gate
