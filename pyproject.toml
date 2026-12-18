@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idoracle"
+version = "0.1.0"
+description = "Canary-confirmed BOLA/IDOR hunter for your own API: stateful sequences, cross-user replay, minimal repros, CI gate"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["bola", "idor", "api-security", "owasp", "fuzzing", "access-control"]
+
+[project.scripts]
+idoracle = "idoracle.cli:main"
+
+[tool.setuptools]
+packages = ["idoracle"]
